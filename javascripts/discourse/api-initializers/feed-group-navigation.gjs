@@ -17,9 +17,10 @@ export default apiInitializer((api) => {
       settings.show_on_latest
     ) {
       const entries = groupEntries();
-      const target = entries.find(
-        (entry) => entry.identifier === settings.default_feed_group
-      ) ?? entries.find((entry) => entry.identifier === "all");
+      const target =
+        entries.find(
+          (entry) => entry.identifier === settings.default_feed_group
+        ) ?? entries.find((entry) => entry.identifier === "all");
       if (target?.route === "discovery.filter") {
         router.replaceWith(target.route, { queryParams: target.query });
       }

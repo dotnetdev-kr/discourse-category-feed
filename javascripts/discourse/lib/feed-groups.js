@@ -56,7 +56,9 @@ function queryFor(groups, exclude = false) {
 }
 
 export function buildEntries(raw, categories, slugFor, options, labels) {
-  const byId = new Map(categories.map((category) => [Number(category.id), category]));
+  const byId = new Map(
+    categories.map((category) => [Number(category.id), category])
+  );
   const groups = normalizeGroups(raw)
     .map((group) => {
       const selected = [...new Set(group.categories)]
