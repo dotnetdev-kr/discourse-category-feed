@@ -36,8 +36,8 @@ export default class CategoryFeedDetail extends Component {
       {{#if this.image}}
         <a class="category-feed__media" href={{@topic.url}}>
           <DCdnImg
-            class="category-feed__image"
             alt={{@topic.title}}
+            class="category-feed__image"
             decoding="async"
             loading="lazy"
             @height={{this.image.height}}
