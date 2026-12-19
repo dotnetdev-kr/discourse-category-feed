@@ -2,21 +2,60 @@
 // topic ordering and pagination. Never filter a downloaded page of topics.
 const RESERVED = new Set(["all", "other"]);
 
+// Deterministic ASCII identifier for names in any language. Explicit IDs
+// remain unchanged, so existing links and default group settings still work.
+export function identifierForName(name) {
+  const normalized = name.trim().normalize("NFKC").toLowerCase();
+  const slug = normalized
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "");
+  if (
+    /^[a-z][a-z0-9-]*$/.test(slug) &&
+    !RESERVED.has(slug) &&
+    /^[a-z0-9 -]+$/.test(normalized)
+  ) {
+    return slug;
+  }
+  let hash = 2166136261;
+  for (const character of normalized) {
+    hash = Math.imul(hash ^ character.codePointAt(0), 16777619);
+  }
+  return `group-${(hash >>> 0).toString(36)}`;
+}
+
 export function normalizeGroups(raw) {
   const seen = new Set();
-  return (Array.isArray(raw) ? raw : [])
-    .filter((group) => {
-      const id = group?.identifier;
+  const groups = (Array.isArray(raw) ? raw : []).filter(
+    (group) => typeof group?.name === "string" && group.name.trim()
+  );
+  const explicitIds = new Set(
+    groups.map((group) => group.identifier?.trim()).filter(Boolean)
+  );
+  return groups
+    .map((group) => {
+      const explicit = group.identifier?.trim();
+      if (explicit) {
+        return { ...group, identifier: explicit };
+      }
+      const base = identifierForName(group.name);
+      let identifier = base;
+      let suffix = 2;
+      while (seen.has(identifier) || explicitIds.has(identifier)) {
+        identifier = `${base}-${suffix++}`;
+      }
+      seen.add(identifier);
+      return { ...group, identifier };
+    })
+    .filter((group, index, entries) => {
+      const id = group.identifier;
       if (
         typeof id !== "string" ||
         !/^[a-z][a-z0-9-]*$/.test(id) ||
         RESERVED.has(id) ||
-        seen.has(id) ||
-        !group.name?.trim()
+        entries.findIndex((entry) => entry.identifier === id) !== index
       ) {
         return false;
       }
-      seen.add(id);
       return true;
     })
     .map((group) => ({

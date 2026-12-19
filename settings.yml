@@ -58,7 +58,6 @@ feed_groups:
         required: true
       identifier:
         type: string
-        required: true
       icon:
         type: icon
       categories:

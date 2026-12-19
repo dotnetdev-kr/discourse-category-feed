@@ -30,3 +30,19 @@ test("no groups or no visible categories preserves native behavior", () => {
   assert.deepEqual(buildEntries(groups, [], (c) => c.slug, {}, labels), []);
   assert.equal(normalizeGroups([...groups, groups[0], { identifier: "all", name: "Bad" }]).length, 2);
 });
+
+test("optional identifiers are generated for Korean and English group names", () => {
+  const result = normalizeGroups([
+    { name: "Projects", categories: [1] },
+    { name: "프로젝트", categories: [1] },
+    { name: "일반 커뮤니티", categories: [2] },
+    { name: "Explicit", identifier: "projects", categories: [2] },
+    { name: "Projects", categories: [1] },
+  ]);
+  assert.equal(result[0].identifier, "projects-2");
+  assert.match(result[1].identifier, /^group-[a-z0-9]+$/);
+  assert.notEqual(result[1].identifier, result[2].identifier);
+  assert.equal(result[3].identifier, "projects");
+  assert.equal(result[4].identifier, "projects-3");
+  assert.equal(normalizeGroups([{ name: "프로젝트" }])[0].identifier, result[1].identifier);
+});

@@ -48,9 +48,9 @@ Category selection changes presentation, not visibility or filtering. A missing 
 
 Use the `feed_groups` object editor to add any number of groups. For example,
 create **Projects** with identifier `projects` and **Community** with identifier
-`community`, then select the categories for each group. Identifiers must be
-unique lowercase ASCII letters, numbers and hyphens, starting with a letter;
-`all` and `other` are reserved. Invalid or duplicate entries are ignored.
+`community`, then select the categories for each group. Identifiers are optional; when omitted, a deterministic ASCII identifier is generated from the group name (including non-Latin names). Explicit identifiers must be unique lowercase ASCII letters, numbers and hyphens, starting with a letter; `all` and `other` are reserved. Invalid or duplicate explicit entries are ignored. Use an explicit identifier for `default_feed_group` and to preserve identity when renaming.
+
+Open the component's **feed_groups > Edit** object editor, not the global JSON settings editor. Click the add button, enter the group name, and search/select one or more categories by name in the native category picker. Save the group list. Numeric IDs are only needed when editing raw JSON. The editor URL on current Discourse is `/admin/customize/themes/<component-id>/schema/feed_groups`. An empty category selection cannot be saved because a group must contain at least one category.
 
 Each group supports an icon, optional descendants (default true), numeric
 position (ascending), sidebar visibility (default true), and layout
@@ -85,7 +85,7 @@ GitHub Actions runs the independent unit tests and the official Discourse theme 
 ## Release process
 
 1. Update `about.json` (`theme_version`) in a reviewed commit on `main`.
-2. Create and push the matching version tag, e.g. `v0.3.0`.
+2. Create and push the matching version tag, e.g. `v0.3.1`.
 3. The Release workflow runs verification and validates tag/version consistency before creating a GitHub Release with a source ZIP.
 
 Discourse installs and updates directly from Git. A GitHub Release is a versioned distribution snapshot, not an automatic production deployment.

@@ -9,11 +9,13 @@ en:
             name:
               label: "Group name"
             identifier:
-              label: "Identifier (lowercase letters, numbers, hyphens)"
+              label: "Group identifier (optional)"
+              description: "Leave blank to generate from the group name. Enter an identifier such as projects for the default group setting or to keep the identifier when renaming."
             icon:
               label: "Icon"
             categories:
-              label: "Categories"
+              label: "Included categories"
+              description: "Search by category name and select at least one category. Numeric IDs are not needed."
             include_subcategories:
               label: "Include descendants"
             position:
