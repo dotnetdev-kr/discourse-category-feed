@@ -6,9 +6,7 @@ const RESERVED = new Set(["all", "other"]);
 // remain unchanged, so existing links and default group settings still work.
 export function identifierForName(name) {
   const normalized = name.trim().normalize("NFKC").toLowerCase();
-  const slug = normalized
-    .replace(/[^a-z0-9]+/g, "-")
-    .replace(/^-+|-+$/g, "");
+  const slug = normalized.replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
   if (
     /^[a-z][a-z0-9-]*$/.test(slug) &&
     !RESERVED.has(slug) &&
@@ -16,11 +14,11 @@ export function identifierForName(name) {
   ) {
     return slug;
   }
-  let hash = 2166136261;
+  let hash = 0;
   for (const character of normalized) {
-    hash = Math.imul(hash ^ character.codePointAt(0), 16777619);
+    hash = (hash * 31 + character.codePointAt(0)) % 4294967296;
   }
-  return `group-${(hash >>> 0).toString(36)}`;
+  return `group-${hash.toString(36)}`;
 }
 
 export function normalizeGroups(raw) {
