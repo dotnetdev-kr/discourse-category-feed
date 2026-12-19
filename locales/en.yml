@@ -2,6 +2,11 @@ en:
   theme_metadata:
     description: "Category-aware activity feed for Discourse topic lists."
     settings:
+      layout: "Feed uses full-width cards; compact preserves the original table layout."
+      include_subcategories: "Include descendants of selected categories."
+      show_category_logo: "Show uploaded category logos in feed cards."
+      show_author: "Show the original author's avatar and username in feed cards."
+      show_topic_image: "Show the topic's representative image in feed cards."
       enabled_categories: "Categories to display as a feed. Empty means all categories."
       show_on_latest: "Show the feed on the Latest page."
       show_on_category_pages: "Show the feed on category topic lists."
@@ -14,3 +19,4 @@ en:
   replies: "Replies"
   views: "Views"
   likes: "Likes"
+  activity: "Activity"

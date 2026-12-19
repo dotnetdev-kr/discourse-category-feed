@@ -9,11 +9,21 @@ permissions:
   contents: read
 
 jobs:
+  unit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - run: node --test scripts/category-feed.test.mjs
+      - run: python3 scripts/validate_metadata.py "$GITHUB_REF_NAME"
+
   verify:
     uses: discourse/.github/.github/workflows/discourse-theme.yml@v1
 
   release:
-    needs: verify
+    needs: [unit, verify]
     runs-on: ubuntu-latest
     permissions:
       contents: write

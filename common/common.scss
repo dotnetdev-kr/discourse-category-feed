@@ -1,5 +1,4 @@
-// Scope the card treatment to marked topic rows. The native Discourse
-// title, category badge, tags, read state and navigation remain intact.
+// The compact layout preserves the v0.1 table presentation.
 .category-feed {
   border-collapse: separate;
   border-spacing: 0 0.7rem;
@@ -50,6 +49,196 @@
     font-size: var(--font-down-1-rem);
     color: var(--primary-medium);
   }
+
+  .category-feed__stat {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+  }
+}
+
+// Only switch the list presentation when it contains at least one feed card.
+// Keep the native header (sorting and moderation controls) and row links.
+.category-feed--feed:has(.category-feed__card) {
+  display: block;
+  width: 100%;
+  border-spacing: 0;
+
+  .topic-list-header {
+    width: 100%;
+  }
+
+  .topic-list-body {
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+    width: 100%;
+  }
+
+  // Unselected categories retain the normal topic cells in a mixed list.
+  .topic-list-body > tr:not(.category-feed__card) {
+    display: table;
+    width: 100%;
+  }
+
+  .category-feed__card {
+    display: flex;
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+    border: 1px solid var(--primary-low);
+    border-radius: 0.75rem;
+    box-shadow: none;
+    background: var(--secondary);
+
+    &:focus-within {
+      border-color: var(--primary-medium);
+    }
+
+    > td:not(.main-link, .bulk-select) {
+      display: none;
+    }
+
+    > .bulk-select {
+      flex: 0 0 auto;
+    }
+
+    > .main-link {
+      display: block;
+      flex: 1 1 auto;
+      width: auto;
+      min-width: 0;
+      padding: 1rem 1.2rem;
+      box-sizing: border-box;
+    }
+
+    .link-top-line {
+      display: block;
+      margin-top: 0.75rem;
+      overflow-wrap: anywhere;
+
+      .title {
+        font-size: var(--font-up-2-rem);
+        font-weight: 650;
+        line-height: 1.35;
+      }
+    }
+
+    .link-bottom-line {
+      margin-top: 0.35rem;
+
+      // The same category link is already present in the card header.
+      .badge-category__wrapper {
+        display: none;
+      }
+    }
+
+    .category-feed__details {
+      margin-top: 0.75rem;
+    }
+
+    .category-feed__excerpt {
+      color: var(--primary);
+      font-size: var(--font-0);
+    }
+
+    .category-feed__stats {
+      margin-top: 0.85rem;
+      padding-top: 0.7rem;
+      border-top: 1px solid var(--primary-low);
+    }
+  }
+
+  .category-feed__header {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    min-width: 0;
+  }
+
+  .category-feed__logo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 3rem;
+    width: 3rem;
+    height: 3rem;
+    border: 1px solid var(--primary-low);
+    border-radius: 0.5rem;
+    overflow: hidden;
+
+    picture,
+    img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+  }
+
+  .category-feed__identity {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+
+  .category-feed__category {
+    font-weight: 600;
+    overflow-wrap: anywhere;
+  }
+
+  .category-feed__byline {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.3rem 0.75rem;
+    margin-top: 0.25rem;
+    color: var(--primary-medium);
+    font-size: var(--font-down-1-rem);
+  }
+
+  .category-feed__author {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    min-width: 0;
+    color: var(--primary-medium);
+    overflow-wrap: anywhere;
+  }
+
+  .category-feed__media {
+    display: flex;
+    justify-content: center;
+    margin-top: 0.8rem;
+    border-radius: 0.5rem;
+    overflow: hidden;
+    background: var(--primary-very-low);
+  }
+
+  .category-feed__image {
+    display: block;
+    width: auto;
+    max-width: 100%;
+    height: auto;
+    max-height: 22rem;
+    object-fit: contain;
+  }
+}
+
+// The native header remains usable as a sorting toolbar above a full feed.
+.category-feed--feed:has(.category-feed__card):not(
+    :has(.topic-list-item:not(.category-feed__card))
+  ) {
+  .topic-list-header > tr {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.25rem 0.5rem;
+    width: 100%;
+
+    > th {
+      width: auto;
+    }
+  }
 }
 
 @for $lines from 1 through 10 {
@@ -66,6 +255,16 @@
 
     .category-feed__stats {
       gap: 0.35rem 0.8rem;
+    }
+  }
+
+  .category-feed--feed:has(.category-feed__card) {
+    .category-feed__card > .main-link {
+      padding: 0.85rem;
+    }
+
+    .category-feed__image {
+      max-height: 16rem;
     }
   }
 }

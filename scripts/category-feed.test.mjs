@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import {
   parseCategoryIds,
+  selectThumbnail,
   shouldRenderTopic,
   shouldUseFeed,
 } from "../javascripts/discourse/lib/category-feed.js";
@@ -73,4 +74,30 @@ test("settings control latest, category and mobile independently", () => {
     }),
     false
   );
+});
+
+test("selected parent categories can include descendants", () => {
+  const topic = {
+    category_id: 30,
+    category: {
+      id: 30,
+      parent_category_id: 20,
+      parentCategory: { id: 20, parent_category_id: 10 },
+    },
+  };
+  assert.equal(shouldRenderTopic(topic, "10", true), true);
+  assert.equal(shouldRenderTopic(topic, "10", false), false);
+  assert.equal(shouldRenderTopic(topic, "99", true), false);
+});
+
+test("thumbnail selection prefers a suitable resized image", () => {
+  const original = { url: "/original.png", width: 1800 };
+  const small = { url: "/small.png", max_width: 400 };
+  const large = { url: "/large.png", max_width: 800 };
+  const images = [original, large, small, { max_width: 1200 }];
+  assert.equal(selectThumbnail(images), large);
+  assert.equal(selectThumbnail([original, small]), small);
+  assert.equal(selectThumbnail([original]), original);
+  assert.equal(selectThumbnail([]), undefined);
+  assert.equal(selectThumbnail(null), undefined);
 });

@@ -1,7 +1,25 @@
+layout:
+  type: enum
+  default: feed
+  choices:
+    - feed
+    - compact
 enabled_categories:
   type: list
   list_type: category
   default: ""
+include_subcategories:
+  type: bool
+  default: true
+show_category_logo:
+  type: bool
+  default: true
+show_author:
+  type: bool
+  default: true
+show_topic_image:
+  type: bool
+  default: true
 show_on_latest:
   type: bool
   default: true
@@ -16,7 +34,7 @@ show_replies:
   default: true
 show_views:
   type: bool
-  default: false
+  default: true
 show_likes:
   type: bool
   default: true

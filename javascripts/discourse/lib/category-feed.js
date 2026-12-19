@@ -1,4 +1,4 @@
-// Keep route/category selection independent of any particular community.
+// Route and category selection are independent of the forum's identity.
 export function parseCategoryIds(raw) {
   return String(raw ?? "")
     .split("|")
@@ -20,10 +20,43 @@ export function shouldUseFeed({ routeName, mobileView, options }) {
   );
 }
 
-export function shouldRenderTopic(topic, enabledCategories) {
+export function shouldRenderTopic(
+  topic,
+  enabledCategories,
+  includeSubcategories = false
+) {
   const selected = parseCategoryIds(enabledCategories);
+  if (selected.length === 0) {
+    return true;
+  }
+  if (selected.includes(Number(topic?.category_id ?? topic?.categoryId))) {
+    return true;
+  }
+  if (!includeSubcategories) {
+    return false;
+  }
+
+  // Walk the already-loaded category hierarchy, not a separate API request.
+  const visited = new Set();
+  let category = topic?.category;
+  while (category && !visited.has(category)) {
+    visited.add(category);
+    if (selected.includes(Number(category.parent_category_id))) {
+      return true;
+    }
+    category = category.parentCategory;
+  }
+  return false;
+}
+
+export function selectThumbnail(thumbnails) {
+  const available = (thumbnails ?? []).filter((image) => image?.url);
+  const resized = available
+    .filter((image) => image.max_width > 0)
+    .sort((a, b) => a.max_width - b.max_width);
   return (
-    selected.length === 0 ||
-    selected.includes(Number(topic?.category_id ?? topic?.categoryId))
+    resized.find((image) => image.max_width >= 800) ??
+    resized.at(-1) ??
+    available[0]
   );
 }
