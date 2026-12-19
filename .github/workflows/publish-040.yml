@@ -1,0 +1,40 @@
+name: Publish verified v0.4.0
+on:
+  push:
+    branches: [publish/v0.4.0]
+permissions:
+  contents: write
+  actions: read
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    env:
+      TARGET: a188a74dac31cb96fd481bb7a8c0469f41703ccd
+      TAG: v0.4.0
+      ARCHIVE: discourse-category-feed-v0.4.0.zip
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: a188a74dac31cb96fd481bb7a8c0469f41703ccd
+          persist-credentials: false
+      - name: Validate tested commit and package source
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$TARGET"
+          test "$(gh run view 50502201783 --json headSha,conclusion --jq '.headSha + ":" + .conclusion')" = "$TARGET:success"
+          python3 scripts/validate_metadata.py "$TAG"
+          git archive --format=zip --output="$ARCHIVE" HEAD
+          unzip -tq "$ARCHIVE"
+          sha256sum "$ARCHIVE"
+      - name: Publish and verify release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh release create "$TAG" "$ARCHIVE" --target "$TARGET" --title "v0.4.0 - Linked thumbnails and adaptive previews" --notes "Feed thumbnails now open the topic and keep a 16:9 crop on desktop and mobile. Cards wrap previews naturally and prefer complete sentences when possible. Disable adaptive_excerpt to restore the configured line limit. Compact lists retain their line limit."
+          test "$(gh api "repos/$GITHUB_REPOSITORY/git/ref/tags/$TAG" --jq .object.sha)" = "$TARGET"
+          gh release view "$TAG" --json url,isDraft,assets --jq '{url,isDraft,assets:[.assets[]|{name,size,url}]}'
+          gh release download "$TAG" --pattern "$ARCHIVE" --dir downloaded
+          cmp "$ARCHIVE" "downloaded/$ARCHIVE"
