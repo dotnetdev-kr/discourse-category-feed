@@ -70,6 +70,15 @@ RSpec.describe "Category feed groups" do
     expect(page).to have_no_css(row(community_topic))
   end
 
+  it "provides native sidebar group and category navigation" do
+    SiteSetting.navigation_menu = "sidebar"
+    visit "/latest"
+    expect(page).to have_css("[data-link-name='category-feed-projects-#{projects.id}']")
+    find("[data-link-name='category-feed-projects']").click
+    expect(page).to have_css("#{row(project_topic)}.category-feed__card")
+    expect(page).to have_no_css(row(community_topic))
+  end
+
   it "opens the configured group on the Latest homepage" do
     SiteSetting.top_menu = "latest|categories|top"
     theme.update_setting(:default_feed_group, "projects")

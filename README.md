@@ -76,7 +76,7 @@ rules apply. Groups with no visible categories are omitted.
 ## Development
 
 ```sh
-node --test scripts/category-feed.test.mjs
+node --test scripts/*.test.mjs
 python3 scripts/validate_metadata.py
 ```
 

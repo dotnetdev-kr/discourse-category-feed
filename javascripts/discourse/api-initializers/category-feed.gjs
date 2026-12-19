@@ -106,8 +106,8 @@ export default apiInitializer((api) => {
       <template>
         {{#if this.show}}
           <CategoryFeedDetail
-            @topic={{@outletArgs.topic}}
             @card={{this.card}}
+            @topic={{@outletArgs.topic}}
           />
         {{/if}}
       </template>

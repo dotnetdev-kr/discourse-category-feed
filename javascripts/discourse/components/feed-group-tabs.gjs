@@ -9,7 +9,10 @@ export default class FeedGroupTabs extends Component {
   @service router;
 
   get entries() {
-    return groupEntries();
+    return groupEntries().map((entry) => ({
+      ...entry,
+      active: this.activeId === entry.identifier,
+    }));
   }
 
   get show() {
@@ -28,16 +31,16 @@ export default class FeedGroupTabs extends Component {
   <template>
     {{#if this.show}}
       <nav
-        class="category-feed-groups"
         aria-label={{i18n (themePrefix "feed_navigation")}}
+        class="category-feed-groups"
       >
         {{#each this.entries as |entry|}}
           <LinkTo
+            aria-current={{if entry.active "page"}}
             class="category-feed-groups__link"
             data-feed-group={{entry.identifier}}
-            aria-current={{if (eq this.activeId entry.identifier) "page"}}
-            @route={{entry.route}}
             @query={{entry.query}}
+            @route={{entry.route}}
           >
             {{#if entry.icon}}
               {{dIcon entry.icon}}
