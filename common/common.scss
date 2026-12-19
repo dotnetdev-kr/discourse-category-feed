@@ -274,3 +274,27 @@
     }
   }
 }
+
+.category-feed-groups {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-bottom: 0.75rem;
+
+  &__link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.5rem 0.85rem;
+    border: 1px solid var(--primary-low);
+    border-radius: 0.5rem;
+    color: var(--primary);
+
+    &[aria-current="page"] {
+      background: var(--tertiary-low);
+      border-color: var(--tertiary);
+      color: var(--tertiary);
+      font-weight: 600;
+    }
+  }
+}

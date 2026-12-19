@@ -3,12 +3,20 @@ import { apiInitializer } from "discourse/lib/api";
 import CategoryFeedDetail from "../components/category-feed-detail.gjs";
 import CategoryFeedHeader from "../components/category-feed-header.gjs";
 import { shouldRenderTopic, shouldUseFeed } from "../lib/category-feed.js";
+import { currentGroup, groupLayout } from "../lib/group-navigation.js";
 
 export default apiInitializer((api) => {
   const router = api.container.lookup("service:router");
   const site = api.container.lookup("service:site");
 
   function feedEnabled() {
+    if (router.currentRouteName === "discovery.filter") {
+      return (
+        settings.show_on_latest &&
+        (!site.mobileView || settings.show_on_mobile) &&
+        !!currentGroup(router)
+      );
+    }
     return shouldUseFeed({
       routeName: router.currentRouteName,
       mobileView: site.mobileView,
@@ -28,7 +36,7 @@ export default apiInitializer((api) => {
   }
 
   function isCard(topic) {
-    return settings.layout === "feed" && applies(topic);
+    return groupLayout(router) === "feed" && applies(topic);
   }
 
   api.registerValueTransformer("topic-list-class", ({ value }) => {
@@ -36,7 +44,7 @@ export default apiInitializer((api) => {
       return [
         ...value,
         "category-feed",
-        `category-feed--${settings.layout}`,
+        `category-feed--${groupLayout(router)}`,
         `category-feed--lines-${settings.excerpt_lines}`,
       ];
     }
@@ -91,9 +99,16 @@ export default apiInitializer((api) => {
         return applies(this.args.outletArgs.topic);
       }
 
+      get card() {
+        return isCard(this.args.outletArgs.topic);
+      }
+
       <template>
         {{#if this.show}}
-          <CategoryFeedDetail @topic={{@outletArgs.topic}} />
+          <CategoryFeedDetail
+            @topic={{@outletArgs.topic}}
+            @card={{this.card}}
+          />
         {{/if}}
       </template>
     }

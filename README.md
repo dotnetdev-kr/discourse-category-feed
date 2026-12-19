@@ -44,6 +44,35 @@ Requires a current Discourse release with the modern Glimmer topic list and UI K
 
 Category selection changes presentation, not visibility or filtering. A missing logo or representative image leaves no empty image placeholder. Discourse's own serialized excerpt and thumbnail data are used. Existing customized settings are retained when upgrading; check `show_views` if you previously disabled it.
 
+## Feed groups (v0.3)
+
+Use the `feed_groups` object editor to add any number of groups. For example,
+create **Projects** with identifier `projects` and **Community** with identifier
+`community`, then select the categories for each group. Identifiers must be
+unique lowercase ASCII letters, numbers and hyphens, starting with a letter;
+`all` and `other` are reserved. Invalid or duplicate entries are ignored.
+
+Each group supports an icon, optional descendants (default true), numeric
+position (ascending), sidebar visibility (default true), and layout
+(`inherit`, `feed`, or `compact`). Overlapping groups are allowed. Group
+tabs appear on Latest and Filter; sidebar sections provide group and category
+links. Only categories available in the visitor's Discourse site data are used.
+
+- `default_feed_group`: optional identifier to open from the unqualified
+  Latest homepage. Explicit /latest remains available.
+- `ungrouped_topics`: `include` keeps all topics in All activity,
+  `separate` adds Other activity, and `exclude` restricts the All activity
+  tab to configured groups. The native /latest route is not restricted.
+- No groups configured: existing v0.2 behavior remains unchanged.
+
+Group links use native `/filter?q=...` with a query label, not client-side
+filtering. Discourse handles permission checks, pagination, muted categories,
+and activity ordering. URLs can be bookmarked; changing group membership
+changes the generated query, so old bookmarks retain their original filter.
+Core limits category filter slugs to 100; oversized group/aggregate links are
+not generated rather than silently truncating the query. Native slug matching
+rules apply. Groups with no visible categories are omitted.
+
 ## Development
 
 ```sh
@@ -56,7 +85,7 @@ GitHub Actions runs the independent unit tests and the official Discourse theme 
 ## Release process
 
 1. Update `about.json` (`theme_version`) in a reviewed commit on `main`.
-2. Create and push the matching version tag, e.g. `v0.2.0`.
+2. Create and push the matching version tag, e.g. `v0.3.0`.
 3. The Release workflow runs verification and validates tag/version consistency before creating a GitHub Release with a source ZIP.
 
 Discourse installs and updates directly from Git. A GitHub Release is a versioned distribution snapshot, not an automatic production deployment.

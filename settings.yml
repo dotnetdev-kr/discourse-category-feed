@@ -46,3 +46,43 @@ excerpt_lines:
   default: 3
   min: 1
   max: 10
+feed_groups:
+  type: objects
+  default: []
+  schema:
+    name: feed group
+    identifier: name
+    properties:
+      name:
+        type: string
+        required: true
+      identifier:
+        type: string
+        required: true
+      icon:
+        type: icon
+      categories:
+        type: categories
+        required: true
+      include_subcategories:
+        type: boolean
+      position:
+        type: integer
+      show_in_sidebar:
+        type: boolean
+      layout:
+        type: enum
+        choices:
+          - inherit
+          - feed
+          - compact
+default_feed_group:
+  type: string
+  default: ""
+ungrouped_topics:
+  type: enum
+  default: include
+  choices:
+    - include
+    - separate
+    - exclude

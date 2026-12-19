@@ -8,7 +8,7 @@ import { selectThumbnail } from "../lib/category-feed.js";
 
 export default class CategoryFeedDetail extends Component {
   get image() {
-    if (settings.layout !== "feed" || !settings.show_topic_image) {
+    if (!this.args.card || !settings.show_topic_image) {
       return;
     }
 

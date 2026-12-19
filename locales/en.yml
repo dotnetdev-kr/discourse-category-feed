@@ -2,6 +2,28 @@ en:
   theme_metadata:
     description: "Category-aware activity feed for Discourse topic lists."
     settings:
+      feed_groups:
+        description: "Organize categories into activity feed groups."
+        schema:
+          properties:
+            name:
+              label: "Group name"
+            identifier:
+              label: "Identifier (lowercase letters, numbers, hyphens)"
+            icon:
+              label: "Icon"
+            categories:
+              label: "Categories"
+            include_subcategories:
+              label: "Include descendants"
+            position:
+              label: "Display order"
+            show_in_sidebar:
+              label: "Show in sidebar"
+            layout:
+              label: "Layout"
+      default_feed_group: "Group identifier to open on the Latest homepage. Empty means all activity."
+      ungrouped_topics: "Ungrouped categories: include in all, show a separate group, or exclude from all."
       layout: "Feed uses full-width cards; compact preserves the original table layout."
       include_subcategories: "Include descendants of selected categories."
       show_category_logo: "Show uploaded category logos in feed cards."
@@ -20,3 +42,6 @@ en:
   views: "Views"
   likes: "Likes"
   activity: "Activity"
+  all_activity: "All activity"
+  other_activity: "Other activity"
+  feed_navigation: "Activity feeds"
