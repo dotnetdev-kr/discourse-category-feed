@@ -1,0 +1,16 @@
+en:
+  theme_metadata:
+    description: "Category-aware activity feed for Discourse topic lists."
+    settings:
+      enabled_categories: "Categories to display as a feed. Empty means all categories."
+      show_on_latest: "Show the feed on the Latest page."
+      show_on_category_pages: "Show the feed on category topic lists."
+      show_on_mobile: "Enable the feed layout on mobile devices."
+      show_replies: "Show reply counts."
+      show_views: "Show view counts."
+      show_likes: "Show like counts."
+      show_activity: "Show last activity."
+      excerpt_lines: "Maximum lines of the excerpt (1-10)."
+  replies: "Replies"
+  views: "Views"
+  likes: "Likes"

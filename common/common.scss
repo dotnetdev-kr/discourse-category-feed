@@ -1,0 +1,71 @@
+// Scope the card treatment to marked topic rows. The native Discourse
+// title, category badge, tags, read state and navigation remain intact.
+.category-feed {
+  border-collapse: separate;
+  border-spacing: 0 0.7rem;
+
+  .topic-list-body {
+    border-top: 0;
+  }
+
+  .category-feed__item {
+    background: var(--secondary);
+    box-shadow: 0 0 0 1px var(--primary-low);
+
+    td {
+      border-bottom: 0;
+      vertical-align: top;
+    }
+
+    .main-link {
+      padding: 1rem;
+    }
+
+    .link-top-line .title {
+      font-size: var(--font-up-1-rem);
+      font-weight: 650;
+      line-height: 1.4;
+    }
+  }
+
+  .category-feed__details {
+    margin-top: 0.7rem;
+    color: var(--primary-medium);
+  }
+
+  .category-feed__excerpt {
+    display: -webkit-box;
+    overflow: hidden;
+    overflow-wrap: anywhere;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+    line-height: 1.55;
+  }
+
+  .category-feed__stats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem 1.1rem;
+    margin-top: 0.65rem;
+    font-size: var(--font-down-1-rem);
+    color: var(--primary-medium);
+  }
+}
+
+@for $lines from 1 through 10 {
+  .category-feed--lines-#{$lines} .category-feed__excerpt {
+    -webkit-line-clamp: $lines;
+  }
+}
+
+@media (max-width: 767px) {
+  .category-feed .category-feed__item {
+    .main-link {
+      padding: 0.85rem;
+    }
+
+    .category-feed__stats {
+      gap: 0.35rem 0.8rem;
+    }
+  }
+}

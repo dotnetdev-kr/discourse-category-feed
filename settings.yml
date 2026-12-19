@@ -1,0 +1,30 @@
+enabled_categories:
+  type: list
+  list_type: category
+  default: ""
+show_on_latest:
+  type: bool
+  default: true
+show_on_category_pages:
+  type: bool
+  default: true
+show_on_mobile:
+  type: bool
+  default: true
+show_replies:
+  type: bool
+  default: true
+show_views:
+  type: bool
+  default: false
+show_likes:
+  type: bool
+  default: true
+show_activity:
+  type: bool
+  default: true
+excerpt_lines:
+  type: integer
+  default: 3
+  min: 1
+  max: 10

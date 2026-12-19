@@ -1,0 +1,16 @@
+ko:
+  theme_metadata:
+    description: "카테고리별 글 목록에 본문 발췌문과 활동 정보를 추가합니다."
+    settings:
+      enabled_categories: "피드를 적용할 카테고리입니다. 비워 두면 전체 카테고리에 적용합니다."
+      show_on_latest: "최신 글 목록에 피드를 표시합니다."
+      show_on_category_pages: "카테고리별 글 목록에 피드를 표시합니다."
+      show_on_mobile: "모바일에서도 피드를 표시합니다."
+      show_replies: "댓글 수를 표시합니다."
+      show_views: "조회 수를 표시합니다."
+      show_likes: "좋아요 수를 표시합니다."
+      show_activity: "최근 활동 시각을 표시합니다."
+      excerpt_lines: "본문 발췌문의 최대 표시 줄 수(1-10)입니다."
+  replies: "댓글"
+  views: "조회"
+  likes: "좋아요"
