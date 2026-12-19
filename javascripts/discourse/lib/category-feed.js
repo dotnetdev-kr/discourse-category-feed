@@ -60,3 +60,32 @@ export function selectThumbnail(thumbnails) {
     available[0]
   );
 }
+
+let sentenceSegmenter;
+
+export function previewExcerpt(excerpt) {
+  // Keep rich excerpts intact. Never slice through markup or entities.
+  const text = String(excerpt ?? "").trimEnd();
+  if (!/(?:…|\.{3})$/u.test(text) || /[<>]/.test(text)) {
+    return excerpt;
+  }
+
+  const body = text.replace(/(?:…|\.{3})$/u, "").trimEnd();
+  if (!body || !Intl.Segmenter) {
+    return excerpt;
+  }
+
+  sentenceSegmenter ??= new Intl.Segmenter(undefined, {
+    granularity: "sentence",
+  });
+  let boundary = 0;
+  for (const part of sentenceSegmenter.segment(body)) {
+    boundary = part.index;
+  }
+
+  // Avoid reducing an informative preview to a greeting or short heading.
+  if (boundary < body.length / 2 || /[.!?。！？]["'”’)]?$/u.test(body)) {
+    return excerpt;
+  }
+  return `${body.slice(0, boundary).trimEnd()} …`;
+}

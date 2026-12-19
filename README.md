@@ -40,7 +40,10 @@ Requires a current Discourse release with the modern Glimmer topic list and UI K
 | `show_views` | true | Display views |
 | `show_likes` | true | Display likes |
 | `show_activity` | true | Display last activity |
-| `excerpt_lines` | 3 | Clamp excerpts to 1-10 lines |
+| `adaptive_excerpt` | true | Let feed excerpts wrap naturally. Trim a trailing fragment in plain text ending in an ellipsis if at least half the preview remains. |
+| `excerpt_lines` | 3 | Clamp to 1-10 lines in compact mode or when adaptive excerpts are disabled. |
+
+Card images link to their topic and use a centered 16:9 crop. The original upload is unchanged. Adaptive previews use only the excerpt returned by Discourse. They do not fetch individual posts.
 
 Category selection changes presentation, not visibility or filtering. A missing logo or representative image leaves no empty image placeholder. Discourse's own serialized excerpt and thumbnail data are used. Existing customized settings are retained when upgrading; check `show_views` if you previously disabled it.
 

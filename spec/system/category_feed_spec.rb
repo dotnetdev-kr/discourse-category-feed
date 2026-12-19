@@ -60,6 +60,30 @@ RSpec.describe "Category feed" do
     expect(PageObjects::Pages::Topic.new).to have_topic_title(topic.title)
   end
 
+  it "opens the topic from a 16:9 image and lets card excerpts wrap" do
+    topic.update!(excerpt: "A longer preview that spans several lines. " * 12)
+    theme.update_setting(:excerpt_lines, 1)
+    theme.update_setting(:adaptive_excerpt, true)
+    theme.save!
+    visit "/latest"
+
+    expect(page).to have_css("#{row} a.category-feed__media .category-feed__image")
+    expect(page.evaluate_script(<<~JS)).to eq(true)
+      (() => {
+        const row = document.querySelector("#{row}");
+        const image = row.querySelector(".category-feed__image").getBoundingClientRect();
+        const excerpt = row.querySelector(".category-feed__excerpt");
+        return image.width > 0 &&
+          Math.abs(image.height - image.width * 9 / 16) < 1 &&
+          excerpt.scrollHeight <= excerpt.clientHeight + 1 &&
+          excerpt.clientHeight > parseFloat(getComputedStyle(excerpt).lineHeight);
+      })()
+    JS
+
+    find("#{row} .category-feed__image").click
+    expect(PageObjects::Pages::Topic.new).to have_topic_title(topic.title)
+  end
+
   it "preserves compact layout as an administrator option" do
     theme.update_setting(:layout, "compact")
     theme.save!
