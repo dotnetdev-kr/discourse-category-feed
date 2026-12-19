@@ -33,6 +33,5 @@
     "yarn": "please-use-pnpm",
     "pnpm": "^12"
   },
-  "packageManager": "pnpm@12.11.2",
   "type": "module"
 }
