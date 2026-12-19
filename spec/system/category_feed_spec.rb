@@ -6,14 +6,15 @@ RSpec.describe "Category feed" do
   fab!(:logo) { Fabricate(:image_upload, width: 64, height: 64) }
   fab!(:category) { Fabricate(:category, uploaded_logo: logo) }
   fab!(:other_category, :category)
-  fab!(:topic) { Fabricate(:topic_with_op, category: category, user: author) }
+  fab!(:topic) { Fabricate(:post, user: author, topic: Fabricate(:topic, category: category, user: author)).topic }
+  fab!(:image) { Fabricate(:image_upload, width: 640, height: 320) }
   fab!(:other_topic) { Fabricate(:topic_with_op, category: other_category) }
 
   let(:row) { ".topic-list-item[data-topic-id='#{topic.id}']" }
   let(:other_row) { ".topic-list-item[data-topic-id='#{other_topic.id}']" }
 
   before do
-    topic.update!(excerpt: "A project update that appears in the activity feed.")
+    topic.update!(excerpt: "A project update that appears in the activity feed.", image_upload: image)
     other_topic.update!(excerpt: "A different discussion.")
   end
 
@@ -24,6 +25,8 @@ RSpec.describe "Category feed" do
     expect(page).to have_css("#{row} .category-feed__header", text: category.name)
     expect(page).to have_css("#{row} .category-feed__logo img")
     expect(page).to have_css("#{row} .category-feed__author", text: author.username)
+    expect(page).to have_css("#{row} .category-feed__image")
+    expect(page).to have_no_css("#{other_row} .category-feed__image")
     expect(page).to have_css("#{row} .category-feed__stats .category-feed__replies")
     expect(page).to have_css("#{row} .category-feed__stats .category-feed__likes")
     expect(page).to have_css("#{row} .category-feed__stats .category-feed__views")
@@ -60,6 +63,7 @@ RSpec.describe "Category feed" do
     expect(page).to have_css("#{row}.category-feed__item .category-feed__excerpt", text: topic.excerpt)
     expect(page).to have_no_css("#{row}.category-feed__card")
     expect(page).to have_no_css("#{row} .category-feed__header")
+    expect(page).to have_no_css("#{row} .category-feed__image")
     expect(page).to have_css("#{row} > td.num.views")
   end
 
@@ -77,5 +81,20 @@ RSpec.describe "Category feed" do
   it "uses the card layout in category topic lists" do
     visit "/c/#{category.id}"
     expect(page).to have_css("#{row}.category-feed__card .category-feed__header")
+  end
+  context "on mobile", mobile: true do
+    it "renders the same card structure without horizontal overflow" do
+      visit "/latest"
+      expect(page).to have_css("#{row}.category-feed__card .category-feed__header")
+      expect(page).to have_css("#{row} .category-feed__excerpt", text: topic.excerpt)
+      expect(page).to have_css("#{row} .category-feed__image")
+      expect(page).to have_no_css("#{row} > td.num")
+      expect(page.evaluate_script(<<~JS)).to eq(true)
+        (() => {
+          const row = document.querySelector("#{row}");
+          return row.scrollWidth <= row.clientWidth + 2;
+        })()
+      JS
+    end
   end
 end
