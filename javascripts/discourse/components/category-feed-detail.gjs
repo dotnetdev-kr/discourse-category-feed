@@ -1,12 +1,12 @@
-import dirSpan from "discourse/helpers/dir-span";
-import formatDate from "discourse/helpers/format-date";
+import dDirSpan from "discourse/ui-kit/helpers/d-dir-span";
+import dFormatDate from "discourse/ui-kit/helpers/d-format-date";
 import { i18n } from "discourse-i18n";
 
 const CategoryFeedDetail = <template>
   <div class="category-feed__details">
     {{#if @topic.escapedExcerpt}}
       <div class="category-feed__excerpt">
-        {{dirSpan @topic.escapedExcerpt htmlSafe="true"}}
+        {{dDirSpan @topic.escapedExcerpt htmlSafe="true"}}
       </div>
     {{/if}}
 
@@ -31,7 +31,7 @@ const CategoryFeedDetail = <template>
       {{/if}}
       {{#if settings.show_activity}}
         <span class="category-feed__stat">
-          {{formatDate @topic.bumpedAt format="medium-with-ago"}}
+          {{dFormatDate @topic.bumpedAt format="medium-with-ago"}}
         </span>
       {{/if}}
     </div>

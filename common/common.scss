@@ -58,7 +58,7 @@
   }
 }
 
-@media (max-width: 767px) {
+@media (width <= 767px) {
   .category-feed .category-feed__item {
     .main-link {
       padding: 0.85rem;

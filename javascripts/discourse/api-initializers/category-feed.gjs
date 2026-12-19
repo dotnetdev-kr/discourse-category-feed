@@ -1,7 +1,7 @@
 import Component from "@glimmer/component";
 import { apiInitializer } from "discourse/lib/api";
-import CategoryFeedDetail from "../components/category-feed-detail";
-import { shouldRenderTopic, shouldUseFeed } from "../lib/category-feed";
+import CategoryFeedDetail from "../components/category-feed-detail.gjs";
+import { shouldRenderTopic, shouldUseFeed } from "../lib/category-feed.js";
 
 export default apiInitializer((api) => {
   const router = api.container.lookup("service:router");
