@@ -59,7 +59,8 @@ feed_groups:
       identifier:
         type: string
       icon:
-        type: icon
+        # Older Discourse editors stop rendering the form on type: icon.
+        type: string
       categories:
         type: categories
         required: true

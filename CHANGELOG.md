@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.3.2
+
+- Use a text field for optional group icons so Discourse editors without the icon control can render the category picker and remaining fields.
+- Explain icon entry in English and Korean.
+
 ## 0.2.0
 
 - Add full-width category activity cards as the default layout.

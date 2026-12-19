@@ -13,6 +13,7 @@ en:
               description: "Leave blank to generate from the group name. Enter an identifier such as projects for the default group setting or to keep the identifier when renaming."
             icon:
               label: "Icon"
+              description: "Enter an icon name available in Discourse or leave blank."
             categories:
               label: "Included categories"
               description: "Search by category name and select at least one category. Numeric IDs are not needed."
