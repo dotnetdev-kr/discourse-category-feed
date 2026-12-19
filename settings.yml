@@ -41,6 +41,9 @@ show_likes:
 show_activity:
   type: bool
   default: true
+adaptive_excerpt:
+  type: bool
+  default: true
 excerpt_lines:
   type: integer
   default: 3

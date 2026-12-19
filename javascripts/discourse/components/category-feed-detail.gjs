@@ -4,9 +4,16 @@ import dDirSpan from "discourse/ui-kit/helpers/d-dir-span";
 import dFormatDate from "discourse/ui-kit/helpers/d-format-date";
 import dIcon from "discourse/ui-kit/helpers/d-icon";
 import { i18n } from "discourse-i18n";
-import { selectThumbnail } from "../lib/category-feed.js";
+import { previewExcerpt, selectThumbnail } from "../lib/category-feed.js";
 
 export default class CategoryFeedDetail extends Component {
+  get excerpt() {
+    const excerpt = this.args.topic.escapedExcerpt;
+    return this.args.card && settings.adaptive_excerpt
+      ? previewExcerpt(excerpt)
+      : excerpt;
+  }
+
   get image() {
     if (!this.args.card || !settings.show_topic_image) {
       return;
@@ -20,23 +27,24 @@ export default class CategoryFeedDetail extends Component {
 
   <template>
     <div class="category-feed__details">
-      {{#if @topic.escapedExcerpt}}
+      {{#if this.excerpt}}
         <div class="category-feed__excerpt">
-          {{dDirSpan @topic.escapedExcerpt htmlSafe="true"}}
+          {{dDirSpan this.excerpt htmlSafe="true"}}
         </div>
       {{/if}}
 
       {{#if this.image}}
-        <div class="category-feed__media">
+        <a class="category-feed__media" href={{@topic.url}}>
           <DCdnImg
             class="category-feed__image"
+            alt={{@topic.title}}
             decoding="async"
             loading="lazy"
             @height={{this.image.height}}
             @src={{this.image.url}}
             @width={{this.image.width}}
           />
-        </div>
+        </a>
       {{/if}}
 
       <div class="category-feed__stats">

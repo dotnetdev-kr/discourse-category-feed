@@ -41,12 +41,12 @@ export default apiInitializer((api) => {
 
   api.registerValueTransformer("topic-list-class", ({ value }) => {
     if (feedEnabled()) {
-      return [
-        ...value,
-        "category-feed",
-        `category-feed--${groupLayout(router)}`,
-        `category-feed--lines-${settings.excerpt_lines}`,
-      ];
+      const layout = groupLayout(router);
+      const classes = [...value, "category-feed", `category-feed--${layout}`];
+      if (layout !== "feed" || !settings.adaptive_excerpt) {
+        classes.push(`category-feed--lines-${settings.excerpt_lines}`);
+      }
+      return classes;
     }
     return value;
   });

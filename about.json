@@ -5,7 +5,7 @@
   "about_url": "https://github.com/dotnetdev-kr/discourse-category-feed",
   "license_url": "https://github.com/dotnetdev-kr/discourse-category-feed/blob/main/LICENSE",
   "learn_more": "https://github.com/dotnetdev-kr/discourse-category-feed#readme",
-  "theme_version": "0.3.2",
+  "theme_version": "0.4.0",
   "modifiers": {
     "serialize_topic_excerpts": true,
     "topic_thumbnail_sizes": [

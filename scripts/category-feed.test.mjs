@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import {
   parseCategoryIds,
+  previewExcerpt,
   selectThumbnail,
   shouldRenderTopic,
   shouldUseFeed,
@@ -100,4 +101,21 @@ test("thumbnail selection prefers a suitable resized image", () => {
   assert.equal(selectThumbnail([original]), original);
   assert.equal(selectThumbnail([]), undefined);
   assert.equal(selectThumbnail(null), undefined);
+});
+
+test("adaptive previews prefer complete sentences without cutting markup", () => {
+  const full = "새로운 버전의 변경 사항을 소개합니다.";
+  assert.equal(previewExcerpt(full), full);
+  assert.equal(previewExcerpt(full + " 이번에는…"), full + " …");
+  assert.equal(previewExcerpt(full + " 이번에는..."), full + " …");
+  for (const value of [
+    "안녕하세요. 이 글에서는 새로운 버전의 변경 사항을 소개합…",
+    "이번 글에서는 .NET 10의 기능을 소개합…",
+    "<b>변경 사항을 소개합니다.</b> 이번에는…",
+    "첫 문장입니다. 두 번째 문장입니다.",
+    "",
+    undefined,
+  ]) {
+    assert.equal(previewExcerpt(value), value);
+  }
 });
