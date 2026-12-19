@@ -30,11 +30,11 @@ export default class CategoryFeedDetail extends Component {
         <div class="category-feed__media">
           <DCdnImg
             class="category-feed__image"
+            decoding="async"
+            loading="lazy"
+            @height={{this.image.height}}
             @src={{this.image.url}}
             @width={{this.image.width}}
-            @height={{this.image.height}}
-            loading="lazy"
-            decoding="async"
           />
         </div>
       {{/if}}

@@ -11,9 +11,9 @@ const CategoryFeedHeader = <template>
         {{#if @topic.category.uploaded_logo.url}}
           <div class="category-feed__logo">
             <DLightDarkImg
-              @lightImg={{@topic.category.uploaded_logo}}
-              @darkImg={{@topic.category.uploaded_logo_dark}}
               loading="lazy"
+              @darkImg={{@topic.category.uploaded_logo_dark}}
+              @lightImg={{@topic.category.uploaded_logo}}
             />
           </div>
         {{/if}}

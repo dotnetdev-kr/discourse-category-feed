@@ -14,6 +14,11 @@ RSpec.describe "Category feed" do
   let(:other_row) { ".topic-list-item[data-topic-id='#{other_topic.id}']" }
 
   before do
+    # Each example starts from feed mode, independent of cached theme settings.
+    theme.update_setting(:layout, "feed")
+    theme.update_setting(:enabled_categories, "")
+    theme.update_setting(:show_on_mobile, true)
+    theme.save!
     topic.update!(excerpt: "A project update that appears in the activity feed.", image_upload: image)
     other_topic.update!(excerpt: "A different discussion.")
   end
