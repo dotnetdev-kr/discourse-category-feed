@@ -16,7 +16,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: "22"
-      - run: node --test scripts/category-feed.test.mjs
+      - run: node --test scripts/*.test.mjs
       - run: python3 scripts/validate_metadata.py "$GITHUB_REF_NAME"
 
   verify:
@@ -39,4 +39,11 @@ jobs:
       - name: Publish GitHub Release
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: gh release create "$GITHUB_REF_NAME" "discourse-category-feed-${GITHUB_REF_NAME}.zip" --generate-notes --verify-tag
+        run: |
+          set -euo pipefail
+          archive="discourse-category-feed-${GITHUB_REF_NAME}.zip"
+          if gh release view "$GITHUB_REF_NAME" >/dev/null; then
+            gh release upload "$GITHUB_REF_NAME" "$archive"
+          else
+            gh release create "$GITHUB_REF_NAME" "$archive" --generate-notes --verify-tag
+          fi
